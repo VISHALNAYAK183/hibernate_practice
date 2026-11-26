@@ -5,11 +5,13 @@ import jakarta.persistence.AttributeOverrides;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 
@@ -26,8 +28,8 @@ public class Employee {
     @Transient
     private double annualSalary;
 
-    @ManyToOne 
-    @JoinColumn(name="department_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "department_id")
     private Department department;
 
     @Embedded
@@ -48,6 +50,9 @@ public class Employee {
     })
     private Address currentAddress;
 
+    @OneToOne(fetch=FetchType.LAZY,mappedBy = "employee")
+    private Laptop laptop;
+
     public Employee() {
     }
 
@@ -60,13 +65,13 @@ public class Employee {
         this.name = name;
         this.salary = salary;
         this.permanentAddress = permanentAddress;
-        this.currentAddress=currentAddress;
+        this.currentAddress = currentAddress;
     }
 
-    public Employee(String name, double salary, Department department){
+    public Employee(String name, double salary, Department department) {
         this.name = name;
         this.salary = salary;
-        this.department=department;
+        this.department = department;
     }
 
     public int getId() {
@@ -109,11 +114,19 @@ public class Employee {
         return salary * 12;
     }
 
-    public Department getDepartment(){
+    public Department getDepartment() {
         return department;
     }
 
-    public void setDepartment(Department department){
-        this.department=department;
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
+    public Laptop getLaptop() {
+        return laptop;
+    }
+
+    public void setLaptop(Laptop laptop) {
+        this.laptop = laptop;
     }
 }

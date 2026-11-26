@@ -14,6 +14,9 @@ public class App {
         config.configure("hibernate.cfg.xml");
         config.addAnnotatedClass(Employee.class);
         config.addAnnotatedClass(Department.class);
+        config.addAnnotatedClass(Laptop.class);
+        config.addAnnotatedClass(Student.class);
+        config.addAnnotatedClass(Course.class);
 
         // try(SessionFactory factory =config.buildSessionFactory();
         // Session session=factory.openSession()){
@@ -166,33 +169,33 @@ public class App {
 
         // RelationShip MApping
 
-        try (SessionFactory factory = config.buildSessionFactory();
-                Session session = factory.openSession()) {
-            Transaction tx = session.beginTransaction();
-            try {
-                Department dept = session.find(Department.class, 1);
-                if (dept != null) {
-                    Employee emp = new Employee("Shashank", 74000);
+        // try (SessionFactory factory = config.buildSessionFactory();
+        // Session session = factory.openSession()) {
+        // Transaction tx = session.beginTransaction();
+        // try {
+        // Department dept = session.find(Department.class, 1);
+        // if (dept != null) {
+        // Employee emp = new Employee("Shashank", 74000);
 
-                    dept.addEmployee(emp);
+        // dept.addEmployee(emp);
 
-                    session.persist(emp);
-                    tx.commit();
-                    System.out.println("Employee saved successfully!");
-                    System.out.println("Employee ID: " + emp.getId());
-                    System.out.println("Department: " + dept.getDepartmentName());
-                } else {
-                    System.out.println("Department not found!");
-                    tx.rollback();
-                }
-            } catch (RuntimeException e) {
-                if (tx.isActive()) {
-                    tx.rollback();
-                } else {
-                    throw e;
-                }
-            }
-        }
+        // session.persist(emp);
+        // tx.commit();
+        // System.out.println("Employee saved successfully!");
+        // System.out.println("Employee ID: " + emp.getId());
+        // System.out.println("Department: " + dept.getDepartmentName());
+        // } else {
+        // System.out.println("Department not found!");
+        // tx.rollback();
+        // }
+        // } catch (RuntimeException e) {
+        // if (tx.isActive()) {
+        // tx.rollback();
+        // } else {
+        // throw e;
+        // }
+        // }
+        // }
 
         // try (SessionFactory factory = config.buildSessionFactory();
         // Session session = factory.openSession()) {
@@ -227,5 +230,126 @@ public class App {
         // System.out.println("Department not found");
         // }
         // }
+
+        // OneTo One MApping
+
+        // try(SessionFactory factory=config.buildSessionFactory();
+        // Session session=factory.openSession()){
+        // Transaction tx = session.beginTransaction();
+
+        // try{
+        // Employee emp=new Employee("Vishal",95000);
+        // Laptop laptop=new Laptop("Dell");
+
+        // laptop.setEmployee(emp);
+        // emp.setLaptop(laptop);
+        // session.persist(laptop);
+        // session.persist(emp);
+        // tx.commit();
+        // System.out.println("Employee saved: " + emp.getId());
+        // System.out.println("Laptop saved: " + laptop.getId());
+        // }catch(RuntimeException e){
+        // if(tx.isActive()){
+        // tx.rollback();
+        // }
+        // throw e;
+        // }
+        // }
+
+        // try(SessionFactory factory=config.buildSessionFactory();
+        // Session session=factory.openSession()){
+        // try{
+        // Employee emp=session.find(Employee.class,9);
+        // if(emp!=null){
+        // System.out.println("Employee: " + emp.getName());
+        // Laptop laptop=emp.getLaptop();
+        // if(laptop!=null){
+        // System.out.println("Laptop: " + laptop.getLaptopName());
+        // }
+        // }
+        // }catch(RuntimeException e){
+        // throw e;
+        // }
+        // }
+
+        // Lazy fetching
+        // try (SessionFactory factory = config.buildSessionFactory();
+        // Session session = factory.openSession()) {
+
+        // For Laptop
+        // Employee emp=session.find(Employee.class,9);
+        // System.out.println("Employee"+emp.getName());
+        // System.out.println("Accessing laptop now...");
+        // Laptop laptop=emp.getLaptop();
+        // System.out.println("Employee"+laptop.getLaptopName());
+
+        // For Deprtament
+        // Employee emp = session.find(Employee.class, 9);
+
+        // System.out.println("Employee: " + emp.getName());
+
+        // System.out.println("Accessing department now...");
+
+        // Department dept = emp.getDepartment();
+
+        // System.out.println("Department: " + dept.getDepartmentName());
+
+        // }
+
+        // Many to MAny
+
+        // try (SessionFactory factory = config.buildSessionFactory();
+        // Session session = factory.openSession()) {
+        // Transaction tx = session.beginTransaction();
+        // try {
+        // Student student = new Student("Vinayak");
+
+        // Course java = new Course("java");
+        // Course python = new Course("python");
+        // Course AI = new Course("AI");
+
+        // student.addCourse(java);
+        // student.addCourse(python);
+        // student.addCourse(AI);
+
+        // session.persist(java);
+        // session.persist(python);
+        // session.persist(AI);
+        // session.persist(student);
+
+        // tx.commit();
+        // System.out.println("Student ID: " + student.getId());
+        // System.out.println("Student: " + student.getStudentName());
+        // } catch (RuntimeException e) {
+        // if (tx.isActive()) {
+        // tx.rollback();
+        // }
+        // throw e;
+        // }
+        // }
+
+        // Many To Many fetch
+
+        try (SessionFactory factory = config.buildSessionFactory();
+                Session session = factory.openSession()) {
+            // Student student=session.find(Student.class,1);
+            // if(student!=null){
+            // System.out.println("Student: " + student.getStudentName());
+            // for(Course course:student.getCourses()){
+            // System.out.println(course.getId() + course.getCourseName());
+            // }
+            // }
+            // }
+
+            Course course = session.find(Course.class, 1);
+
+            if (course != null) {
+                System.out.println("Course: " + course.getCourseName());
+
+                for (Student student : course.getStudents()) {
+                    System.out.println(student.getId() + " " + student.getStudentName());
+                }
+            }
+        }
     }
 }
