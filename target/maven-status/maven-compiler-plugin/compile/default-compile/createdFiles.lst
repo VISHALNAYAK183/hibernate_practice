@@ -1,1 +1,7 @@
+com\hibernate\Laptop.class
+com\hibernate\Address.class
 com\hibernate\App.class
+com\hibernate\Employee.class
+com\hibernate\Department.class
+com\hibernate\Student.class
+com\hibernate\Course.class

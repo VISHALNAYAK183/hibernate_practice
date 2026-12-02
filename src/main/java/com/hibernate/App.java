@@ -330,26 +330,92 @@ public class App {
 
         // Many To Many fetch
 
-        try (SessionFactory factory = config.buildSessionFactory();
-                Session session = factory.openSession()) {
-            // Student student=session.find(Student.class,1);
-            // if(student!=null){
-            // System.out.println("Student: " + student.getStudentName());
-            // for(Course course:student.getCourses()){
-            // System.out.println(course.getId() + course.getCourseName());
-            // }
-            // }
-            // }
+        // try (SessionFactory factory = config.buildSessionFactory();
+        // Session session = factory.openSession()) {
+        // // Student student=session.find(Student.class,1);
+        // // if(student!=null){
+        // // System.out.println("Student: " + student.getStudentName());
+        // // for(Course course:student.getCourses()){
+        // // System.out.println(course.getId() + course.getCourseName());
+        // // }
+        // // }
+        // // }
 
-            Course course = session.find(Course.class, 1);
+        // Course course = session.find(Course.class, 1);
 
-            if (course != null) {
-                System.out.println("Course: " + course.getCourseName());
+        // if (course != null) {
+        // System.out.println("Course: " + course.getCourseName());
 
-                for (Student student : course.getStudents()) {
-                    System.out.println(student.getId() + " " + student.getStudentName());
-                }
-            }
-        }
+        // for (Student student : course.getStudents()) {
+        // System.out.println(student.getId() + " " + student.getStudentName());
+        // }
+        // }
+        // }
+
+        // L1 cache
+        // try (SessionFactory factory = config.buildSessionFactory();
+        // Session session = factory.openSession()) {
+        // Employee emp1 = session.find(Employee.class, 6);
+
+        // System.out.println("First fetch: " + emp1.getName());
+
+        // Employee emp2 = session.find(Employee.class, 6);
+
+        // System.out.println("Second fetch: " + emp2.getName());
+
+        // System.out.println("Same object? " + (emp1 == emp2));
+
+        // }
+
+        // Test 2 for L1
+
+        // Session 1
+        // SessionFactory factory = config.buildSessionFactory();
+        // try (Session session1 = factory.openSession()) {
+        // Employee emp1 = session1.find(Employee.class, 6);
+        // System.out.println("Session 1: " + emp1.getName());
+        // }
+
+        // // Session 2
+        // try (Session session2 = factory.openSession()) {
+        // Employee emp2 = session2.find(Employee.class, 6);
+        // System.out.println("Session 2: " + emp2.getName());
+        // }
+
+        // L2 cache made Employee cachable and added dependency
+
+        // SessionFactory factory = config.buildSessionFactory();
+        // // Session 1
+        // try (Session session1 = factory.openSession()) {
+        // Employee emp1 = session1.find(Employee.class, 6);
+        // System.out.println("Session 1: " + emp1.getName());
+        // }
+
+        // // Session 2
+        // try (Session session2 = factory.openSession()) {
+        // Employee emp2 = session2.find(Employee.class, 6);
+        // System.out.println("Session 2: " + emp2.getName());
+        // }
+
+        // Update and fetch cache
+        // SessionFactory factory = config.buildSessionFactory();
+        // try (Session session1 = factory.openSession()) {
+        //     Transaction tx = session1.beginTransaction();
+        //     Employee emp = session1.find(Employee.class, 6);
+            
+        //     emp.setSalary(12898);
+        //     tx.commit();
+
+        //     System.out.println("Updated salary: " + emp.getSalary());
+        // }
+
+        // try (Session session2 = factory.openSession()) {
+        //     Employee emp = session2.find(Employee.class, 6);
+
+        //     System.out.println("Salary from Session 2: " + emp.getSalary());
+        // }
+
+        
+
     }
 }

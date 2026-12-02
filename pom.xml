@@ -47,6 +47,27 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- Hibernate Second-Level Cache Integration -->
+            <dependency>
+                <groupId>org.hibernate.orm</groupId>
+                <artifactId>hibernate-jcache</artifactId>
+                <version>${hibernate.version}</version>
+            </dependency>
+
+            <!-- Ehcache 3 -->
+          <dependency>
+    <groupId>org.ehcache</groupId>
+    <artifactId>ehcache</artifactId>
+    <version>3.12.0</version>
+    <classifier>jakarta</classifier>
+    <exclusions>
+        <exclusion>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+        </exclusion>
+    </exclusions>
+</dependency>
+
     </dependencies>
 
     <build>
