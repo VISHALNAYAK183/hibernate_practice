@@ -4,6 +4,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
+import java.util.*;
 
 /**
  * Hello world!
@@ -400,22 +401,122 @@ public class App {
         // Update and fetch cache
         // SessionFactory factory = config.buildSessionFactory();
         // try (Session session1 = factory.openSession()) {
-        //     Transaction tx = session1.beginTransaction();
-        //     Employee emp = session1.find(Employee.class, 6);
-            
-        //     emp.setSalary(12898);
-        //     tx.commit();
+        // Transaction tx = session1.beginTransaction();
+        // Employee emp = session1.find(Employee.class, 6);
 
-        //     System.out.println("Updated salary: " + emp.getSalary());
+        // emp.setSalary(12898);
+        // tx.commit();
+
+        // System.out.println("Updated salary: " + emp.getSalary());
         // }
 
         // try (Session session2 = factory.openSession()) {
-        //     Employee emp = session2.find(Employee.class, 6);
+        // Employee emp = session2.find(Employee.class, 6);
 
-        //     System.out.println("Salary from Session 2: " + emp.getSalary());
+        // System.out.println("Salary from Session 2: " + emp.getSalary());
         // }
 
-        
+        // HQL Start
 
+        // SessionFactory factory =config.buildSessionFactory();
+        // try(Session session = factory.openSession()){
+        // List<Employee>employees=session
+        // .createQuery("FROM Employee", Employee.class)
+        // .getResultList();
+
+        // for(Employee emp:employees){
+        // System.out.println(emp.getId() + "|" + emp.getName()+"|"+ emp.getSalary());
+        // }
+        // }
+
+        // HQL with WHERE Condition
+
+        // SessionFactory factory =config.buildSessionFactory();
+        // try(Session session = factory.openSession()){
+        // List<Employee>employees=session
+        // .createQuery("FROM Employee WHERE salary > 75000", Employee.class)
+        // .getResultList();
+
+        // for(Employee emp:employees){
+        // System.out.println(emp.getId() + "|" + emp.getName()+"|"+ emp.getSalary());
+        // }
+        // }
+
+        // HQL with parameter
+
+        // SessionFactory factory =config.buildSessionFactory();
+        // try(Session session = factory.openSession()){
+        // List<Employee>employees=session
+        // .createQuery("FROM Employee WHERE name = :name ORDER BY salary DESC" ,
+        // Employee.class)
+        // .setParameter("name", "Vishal")
+        // .getResultList();
+
+        // for(Employee emp:employees){
+        // System.out.println(emp.getId() + "|" + emp.getName()+"|"+ emp.getSalary());
+        // }
+        // }
+
+        // SessionFactory factory =config.buildSessionFactory();
+        // try(Session session = factory.openSession()){
+        // List<Employee>employees=session
+        // .createQuery("FROM Employee WHERE salary > :salary ORDER BY salary ASC" ,
+        // Employee.class)
+        // .setParameter("salary", 70000)
+        // .getResultList();
+
+        // for(Employee emp:employees){
+        // System.out.println(emp.getId() + "|" + emp.getName()+"|"+ emp.getSalary());
+        // }
+        // }
+
+        // HQL Aggreagater functions
+        // SessionFactory factory = config.buildSessionFactory();
+        // try (Session session = factory.openSession()) {
+        // Long count = session
+        // .createQuery("SELECT COUNT(e) FROM Employee e", Long.class)
+        // .getSingleResult();
+
+        // System.out.println("Count" + count);
+        // }
+
+        // SessionFactory factory = config.buildSessionFactory();
+        // try (Session session = factory.openSession()) {
+        // double avgSalary = session
+        // .createQuery("SELECT AVG(salary) FROM Employee ", Double.class)
+        // .getSingleResult();
+
+        // System.out.println("Count" + avgSalary);
+        // }
+
+        // SessionFactory factory = config.buildSessionFactory();
+        // try (Session session = factory.openSession()) {
+        // double minSal = session
+        // .createQuery("SELECT MIN(salary) FROM Employee ", Double.class)
+        // .getSingleResult();
+
+        // System.out.println("Min Sal" + minSal);
+        // }
+
+        SessionFactory factory = config.buildSessionFactory();
+
+        try (Session session = factory.openSession()) {
+
+            List<Object[]> results = session
+                    .createQuery(
+                            "SELECT e.department, SUM(e.salary) " +
+                                    "FROM Employee e " +
+                                    "GROUP BY e.department",
+                            Object[].class)
+                    .getResultList();
+
+            for (Object[] row : results) {
+                Department department = (Department) row[0];
+                Double totalSalary = (Double) row[1];
+
+                System.out.println(
+                        department.getDepartmentName() + " | " + totalSalary);
+            }
+        }
     }
 }
