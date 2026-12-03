@@ -498,24 +498,55 @@ public class App {
         // System.out.println("Min Sal" + minSal);
         // }
 
+        // SessionFactory factory = config.buildSessionFactory();
+
+        // try (Session session = factory.openSession()) {
+
+        // List<Object[]> results = session
+        // .createQuery(
+        // "SELECT e.department, SUM(e.salary) " +
+        // "FROM Employee e " +
+        // "GROUP BY e.department",
+        // Object[].class)
+        // .getResultList();
+
+        // for (Object[] row : results) {
+        // Department department = (Department) row[0];
+        // Double totalSalary = (Double) row[1];
+
+        // System.out.println(
+        // department.getDepartmentName() + " | " + totalSalary);
+        // }
+        // }
+
+        // SessionFactory factory = config.buildSessionFactory();
+        // try (Session session = factory.openSession()) {
+        // List<Object[]> results = session
+        // .createQuery(
+        // "SELECT e.department, SUM(e.salary) " +
+        // "FROM Employee e " +
+        // "GROUP BY e.department HAVING SUM(e.salary)>75000",
+        // Object[].class)
+        // .getResultList();
+
+        // for (Object[] row : results) {
+        // Department department = (Department) row[0];
+        // Double totalSalary = (Double) row[1];
+
+        // System.out.println(
+        // department.getDepartmentName() + " | " + totalSalary);
+        // }
+        // }
+
+        // HQL Projection
+
         SessionFactory factory = config.buildSessionFactory();
-
         try (Session session = factory.openSession()) {
-
-            List<Object[]> results = session
-                    .createQuery(
-                            "SELECT e.department, SUM(e.salary) " +
-                                    "FROM Employee e " +
-                                    "GROUP BY e.department",
-                            Object[].class)
+            List<String> names = session.createQuery("SELECT e.name FROM Employee e WHERE salary>70000", String.class)
                     .getResultList();
 
-            for (Object[] row : results) {
-                Department department = (Department) row[0];
-                Double totalSalary = (Double) row[1];
-
-                System.out.println(
-                        department.getDepartmentName() + " | " + totalSalary);
+            for (String name : names) {
+                System.out.println(name);
             }
         }
     }
